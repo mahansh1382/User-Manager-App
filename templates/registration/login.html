@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  {% load static %}
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ورود</title>
+
+  <!-- فونت فارسی -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="{% static 'tailwind/tailwind_material.js' %}"></script>
+  <script>
+    tailwind.config = { darkMode: 'class' }
+  </script>
+
+  <style>
+    html, body { height: 100%; }
+    body {
+      font-family: "Vazirmatn", system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial;
+      margin: 0;
+    }
+
+    .bg-bokeh {
+      background: linear-gradient(135deg, #1e293b 40%, #111827 100%);
+    }
+
+    .django-form input {
+      width: 100%;
+      border-radius: 1rem;
+      border: 1px solid rgba(148,163,184,.4);
+      padding: .9rem 1rem;
+      outline: none;
+      background: rgba(17,24,39,.85);
+      color: #f1f5f9;
+      text-align: center;
+      transition: all .2s ease;
+    }
+    .django-form input:focus {
+      box-shadow: 0 0 0 4px rgba(59,130,246,.35);
+      border-color: rgb(59,130,246);
+    }
+
+    .errorlist {
+      list-style: none;
+      padding: .5rem .75rem;
+      margin: .5rem 0 0 0;
+      border: 1px dashed rgba(239,68,68,.35);
+      background: rgba(127,29,29,.7);
+      color: #fecaca;
+      border-radius: .75rem;
+    }
+  </style>
+</head>
+
+<body class="bg-bokeh min-h-screen text-slate-200 selection:bg-white/30 selection:text-slate-900">
+  <div class="min-h-screen flex items-center justify-center p-4">
+    <div class="relative w-full max-w-xl mx-auto">
+      <div class="rounded-3xl bg-black/70 shadow-xl backdrop-blur-2xl ring-1 ring-white/10">
+        <div class="p-6 sm:p-8">
+
+          <!-- لوگو -->
+          <header class="mb-6 text-center">
+            <img src="{% static 'images/logo.png' %}" alt="لوگو" class="w-40 mx-auto mb-4">
+          
+          </header>
+
+          {% if messages %}
+            <div class="mb-4 space-y-2">
+              {% for message in messages %}
+                <div class="rounded-xl px-3 py-2 text-sm bg-emerald-900/60 ring-1 ring-emerald-700/40 text-emerald-100">{{ message }}</div>
+              {% endfor %}
+            </div>
+          {% endif %}
+
+          <form method="POST" class="django-form space-y-3">
+            {% csrf_token %}
+
+            <div>
+              
+              <input type="text" name="username" id="id_username" placeholder="نام کاربری" required>
+            </div>
+
+            <div>
+              
+              <input type="password" name="password" id="id_password" placeholder="رمز عبور" required>
+            </div>
+
+            {% if form.non_field_errors %}
+              <ul class="errorlist">{{ form.non_field_errors }}</ul>
+            {% endif %}
+
+            <div class="pt-2">
+              <button type="submit"
+                class="w-full inline-flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-base from-slate-500 to-slate-700 bg-gradient-to-tr from-indigo-600 to-indigo-800 text-white hover:opacity-95 active:opacity-90 transition">
+                ورود
+              </button>
+            </div>
+           
+          </form>
+
+        
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

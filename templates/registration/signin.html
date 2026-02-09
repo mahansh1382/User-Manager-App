@@ -1,0 +1,143 @@
+{% extends "_base.html" %}
+
+{% block page_title %}
+ایجاد یوزر جدید
+{% endblock page_title %}
+
+{% block content %}
+
+<div class="form-container">
+    <h2 class="form-title">فرم ایجاد یوزر</h2>
+
+    {% if error %}
+        <p class="error-message">{{ error }}</p>
+    {% endif %}
+
+    <form method="post" class="user-form">
+        {% csrf_token %}
+        
+
+        {% for field in form %}
+            <div class="form-group">
+                {{ field.label_tag }}
+                {{ field }}
+
+                {% if field.help_text %}
+                    <small class="help-text">{{ field.help_text }}</small>
+                {% endif %}
+
+                {% if field.errors %}
+                    <div class="field-error">
+                        {% for err in field.errors %}
+                            <p>{{ err }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit" class="btn-submit">ثبت کاربر</button>
+    </form>
+</div>
+
+<style>
+    body {
+        background: #f4f7fa;
+        font-family: "Vazirmatn", "Tahoma", sans-serif;
+    }
+
+    .form-container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: #ffffff;
+        padding: 30px 40px;
+        border-radius: 15px;
+        box-shadow: 0px 8px 25px rgba(0,0,0,0.1);
+        direction: rtl;
+    }
+
+    .form-title {
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: #333;
+    }
+
+    .error-message {
+        color: #e74c3c;
+        text-align: center;
+        margin-bottom: 15px;
+        font-weight: 500;
+    }
+
+    .form-group {
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .form-group label {
+        margin-bottom: 6px;
+        font-weight: 500;
+        color: #555;
+    }
+
+    .form-group input {
+        padding: 12px 15px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-group input:focus {
+        border-color: #4A90E2;
+        box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+        outline: none;
+    }
+
+    .help-text {
+        font-size: 0.85rem;
+        color: #777;
+        margin-top: 4px;
+    }
+
+    .field-error p {
+        margin: 4px 0 0;
+        font-size: 0.85rem;
+        color: #e74c3c;
+    }
+
+    .btn-submit {
+        width: 100%;
+        padding: 14px;
+        border: none;
+        border-radius: 10px;
+        background: linear-gradient(90deg, #4A90E2, #357ABD);
+        color: white;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin-top: 10px;
+    }
+
+    .btn-submit:hover {
+        background: linear-gradient(90deg, #357ABD, #2C5AA0);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(53, 122, 189, 0.3);
+    }
+
+    ::placeholder {
+        color: #aaa;
+    }
+
+    /* ایمیل و پسورد برای خوانایی بهتر */
+    input[type="email"],
+    input[type="password"] {
+        direction: ltr;
+    }
+</style>
+
+{% endblock content %}

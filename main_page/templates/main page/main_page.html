@@ -1,0 +1,452 @@
+{% extends "_base.html" %}
+{% load static %}
+
+{% block page_titel %}
+  پنل مدیریت
+{% endblock page_titel %}
+
+{% block content %}
+{% load static %}
+
+<style>
+  @font-face {
+    font-family: "Vazirmatn";
+    src: url("{% static 'fonts/IRANSansWeb.ttf' %}") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  body {
+    font-family: "Vazirmatn", sans-serif;
+    margin: 0;
+    background: #e6ebf2;
+    color: #0f172a;
+  }
+
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --muted: #6b7280;
+    --accent: #000000ff;
+    --danger: #dc2626;
+    --success: #16a34a;
+    --radius: 12px;
+    --shadow: 0 6px 18px rgba(15,23,42,0.08);
+  }
+
+  /* === هدر === */
+  .main-header {
+    position: sticky;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    background: #e6ebf2;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.20);
+    z-index: 1000;
+    padding: 14px 32px;
+    border-radius: 0 0 12px 12px;
+    margin-bottom: 24px;
+    
+  }
+
+  .header-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+
+  .right-menu {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .logo-img {
+    height: 60px;
+    width: 60px;
+  }
+
+ 
+  .navbar {
+    display: flex;
+    gap: 30px;
+  }
+
+  .nav-link {
+    font-size: 15px;
+    text-decoration: none;
+    color: #000;
+    font-weight: 500;
+    transition: color 0.2s ease, border-bottom 0.2s ease;
+    padding-bottom: 4px;
+  }
+
+  .nav-link:hover {
+    color: var(--accent);
+    border-bottom: 2px solid var(--accent);
+  }
+
+
+  .user-info {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+  }
+
+  .user-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin-bottom: 6px;
+  }
+
+  .welcome {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--accent);
+    margin: 0;
+    direction: rtl;
+  }
+
+.dropdown {
+  display: none;
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background: #e3e2ecff;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  min-width: 160px;
+  padding: 10px 0;
+  z-index: 2000;
+}
+
+.dropdown a, 
+.dropdown button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  text-align: right;
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: #ff0000ff;
+  cursor: pointer;
+}
+
+.dropdown a:hover,
+.dropdown button:hover {
+  background: rgba(255,255,255,0.15);
+}
+
+.user-info:hover .dropdown,
+.user-info .dropdown:hover {
+  display: block;
+}
+
+  .wrap {
+    max-width: 1400px;
+    margin: 60px auto 0;
+    padding: 0 20px;
+  }
+
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 90px;
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .card {
+    background: #009ad6;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 25px 20px;
+    min-height: 100px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+  }
+
+  .card:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.14);
+  }
+
+  .card h2 {
+    margin: 0;
+    font-size: 23px;
+    color: #fff;
+  }
+
+  .card p {
+    margin: 8px 0 0;
+    font-size: 18px;
+    color: #fff;
+  }
+
+ 
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: var(--radius);
+    overflow: hidden;
+     max-width: none;
+    box-shadow: var(--shadow);
+    margin: auto;
+  }
+
+  th, td {
+    padding: 12px 10px;
+    border-bottom: 3px solid #ffffffff;
+    font-size: 14px;
+    text-align: center;
+  }
+
+  th {
+    background: #009ad6;
+    color: #fff;
+    font-weight: 600;
+  }
+
+  tr:last-child td {
+    border-bottom: none;
+  }
+  .content-box {
+  background: #ffffffff;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  padding: 10px;
+  width: 100%;
+   max-width: 1400px; 
+  margin: 0 auto;
+  margin-top: 50px;
+}
+
+
+  .btn {
+    font-size: 13px;
+    padding: 4px 10px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-left: 4px;
+    text-align: center;
+      text-decoration: none;
+  }
+
+  .btn-edit { background: #3b82f6; color: #fff; }
+  .btn-delete { background: var(--danger); color: #fff; }
+  .btn-add { background: var(--success); color: #fff; margin-bottom: 12px; padding: 6px 12px; }
+
+  @media (max-width: 768px) {
+    .header-container { flex-direction: column; gap: 12px; }
+    .navbar { flex-wrap: wrap; gap: 20px; }
+  }
+   .search-container {
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    padding: 16px 20px;
+    margin-bottom: 24px;
+  }
+  .search-form {
+    display: flex;
+    align-items: center;
+    
+    flex-wrap: wrap;
+    gap: 10px;
+    }
+
+.search-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  padding: 10px 15px;
+}
+.right-menu {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .logo-img {
+    height: 60px;
+    width: 60px;
+  }
+
+.search-box input {
+  border: none;
+  outline: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #f3f4f6;
+  font-size: 14px;
+  width: 180px;
+  
+  align-items: center;
+}
+
+.search-box input:focus {
+  background: #fff;
+  box-shadow: 0 0 0 2px #009ad6;
+  align-items: center;
+}
+
+.search-btn {
+  background: #009ad6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.search-btn:hover {
+  background: #007eb3;
+}
+
+.reset-btn {
+  text-decoration: none;
+  font-size: 20px;
+  color: #009ad6;
+  padding: 0 8px;
+   border-radius: 50%;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.reset-btn:hover {
+    background: #e0f3ff;
+  color: #007eb3;
+}
+</style>
+</head>
+<body>
+  
+ 
+  <header class="main-header">
+    <div class="header-container">
+
+      
+      <div class="right-menu">
+        <div class="logo">
+          <img src="{% static 'images/logo.png' %}" alt="لوگو" class="logo-img">
+        </div>
+        <nav class="navbar">
+          <a href="#" class="nav-link">خانه</a>
+          <a href="{%url 'setting'%}" class="nav-link">تنظیمات</a>
+          <a href="" class="nav-link">راهنما</a>
+          <a href="" class="nav-link">گزارشات</a>
+        </nav>
+      </div>
+
+      
+      {% if user.is_authenticated %}
+        <div class="user-info">
+          <img src="{% static 'images/user_profile.png' %}" alt="پروفایل" class="user-img">
+          <h1 class="welcome">  {{user.username}}</h1>
+
+        
+          <div class="dropdown">
+            <form action="{% url 'logout' %}" method="POST">
+              {% csrf_token %}
+              <button type="submit">خروج از حساب کاربری</button>
+            </form>
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="wrap">
+  <!-- کارت‌ها -->
+  <div class="cards">
+    <div class="card">
+      <h2>{{ all_carts }}</h2>
+      <p>تعداد کاربران</p>
+    </div>
+    <div class="card">
+      <h2>{{ user_carts}}</h2>
+      <p> تعداد سرپرست</p>
+    </div>
+    <div class="card">
+      <h2>{{ staff_users }}</h2>
+      <p>مدیر سیستم</p>
+    </div>
+  </div>
+
+
+  <div class="content-box">
+    <form method="get" action="" class="search-form">
+      <a href="{% url 'create_user' %}" class="btn btn-add">افزودن کاربر</a>
+      <div class="search-box">
+        <a href="{% url 'main_page' %}" class="reset-btn" title="بازگشت به حالت اولیه">X</a>
+        <input type="text" name="q" placeholder="جستجو نام کاربر..." value="{{ search_query }}">
+        <button type="submit" class="search-btn">🔍</button>
+      </div>
+    </form>
+
+ 
+    <table>
+      <thead>
+        <tr>
+          <th>نام</th>
+          <th>نام خانوادگی</th>
+          <th>نام‌کاربری</th>
+          <th>نوع کاربر</th>
+          <th>کد ویزیتور</th>
+          
+          <th>عملیات</th>
+          
+        </tr>
+      </thead>
+      <tbody>
+        {% for forms in data %}
+        <tr>
+          <td>{{ forms.first_name }}</td>
+          <td>{{ forms.last_name }}</td>
+          <td>{{ forms.cleaned_user_name  }}</td>
+          {% if forms.user_type == '*'  %}
+            <td>ادمین</td>
+          {% elif forms.user_type == '2' %}
+            <td>سرپرست</td>
+          {% elif forms.user_type == '3' %}
+            <td>ویزیتور</td>
+        {%else%}
+            <td>نامشخص</td>
+          {% endif %}
+          <td>{{ forms.visitor_id }}</td>
+          <td>
+           
+           
+            
+            <a href="{% url 'update_user' forms.id %}" class="btn btn-edit">ویرایش</a>
+            <a href="{% url 'delete_user' forms.id %}" class="btn btn-delete">حذف</a>
+          
+         
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+  
+</body>
+</html>
+{% endblock content %}
